@@ -10,7 +10,7 @@ public class DemoStudentStore : IStudentStore
     private int _nextId = 2;
     private readonly List<Student> _students = new()
     {
-        new Student { Id = 1, Name = "Ana Cruz", Email = "ana@example.com" }
+        new Student { Id = 1, Name = "Ana Cruz", Email = "ana@example.com", Grade = 1.25m }
     };
 
     public IReadOnlyList<Student> GetAll()
@@ -43,6 +43,7 @@ public class DemoStudentStore : IStudentStore
     {
         Id = student.Id,
         Name = student.Name,
-        Email = student.Email
+        Email = student.Email,
+        Grade = student.Grade
     };
 }

@@ -1,12 +1,13 @@
 @model IReadOnlyList<MvcActivity.Models.Student>
 
-<h1>Students</h1>
+<h1>Student Grades</h1>
 
 <ul>
 @foreach (var student in Model)
 {
     <li>
         <a asp-action="Details" asp-route-id="@student.Id">@student.Name</a>
+        — @(student.Grade?.ToString("0.00") ?? "No grade yet")
     </li>
 }
 </ul>
