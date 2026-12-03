@@ -2,4 +2,5 @@
 
 <h1>@Model.Name</h1>
 <p>@Model.Email</p>
+<p>Grade: @(Model.Grade?.ToString("0.00") ?? "No grade yet")</p>
 <a asp-action="Index">Back to students</a>

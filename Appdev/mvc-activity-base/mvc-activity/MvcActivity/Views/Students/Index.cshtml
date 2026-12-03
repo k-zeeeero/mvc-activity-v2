@@ -1,6 +1,6 @@
 @model IReadOnlyList<MvcActivity.Models.Student>
 
-<h1>Student Directory</h1>
+<h1>Student Grades</h1>
 <a asp-action="Create">Add student</a>
 
 <ul>
@@ -8,6 +8,7 @@
 {
     <li>
         <a asp-action="Details" asp-route-id="@student.Id">@student.Name</a>
+        — @(student.Grade?.ToString("0.00") ?? "No grade yet")
     </li>
 }
 </ul>
