@@ -1,0 +1,48 @@
+using System.Collections.Generic;
+using System.Linq;
+using MvcActivity.Models;
+
+namespace MvcActivity.Services;
+
+public class DemoStudentStore : IStudentStore
+{
+    private readonly object _gate = new();
+    private int _nextId = 2;
+    private readonly List<Student> _students = new()
+    {
+        new Student { Id = 1, Name = "Ana Cruz", Email = "ana@example.com" }
+    };
+
+    public IReadOnlyList<Student> GetAll()
+    {
+        lock (_gate)
+            return _students.Select(Copy).ToList();
+    }
+
+    public Student? Find(int id)
+    {
+        lock (_gate)
+        {
+            var student = _students.FirstOrDefault(s => s.Id == id);
+            return student is null ? null : Copy(student);
+        }
+    }
+
+    public void Add(Student student)
+    {
+        lock (_gate)
+        {
+            var saved = Copy(student);
+            saved.Id = _nextId++;
+            _students.Add(saved);
+            student.Id = saved.Id;
+        }
+    }
+
+    private static Student Copy(Student student) => new Student
+    {
+        Id = student.Id,
+        Name = student.Name,
+        Email = student.Email
+    };
+}
